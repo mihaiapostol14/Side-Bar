@@ -1,0 +1,721 @@
+
+/* =========================================
+   PYTHONDEV SIDEBAR
+   Enterprise SaaS Design System
+========================================= */
+
+
+/* -----------------------------------------
+   1. DESIGN TOKENS
+----------------------------------------- */
+
+:root {
+    color-scheme: light;
+
+    /* Layout */
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 72px;
+
+    /* Surfaces */
+    --sidebar-bg: #ffffff;
+    --sidebar-hover: #f5f6f8;
+    --sidebar-active: #f0f5ff;
+    --sidebar-input-bg: #f8f9fb;
+
+    /* Typography */
+    --sidebar-text: #202938;
+    --sidebar-muted: #697586;
+    --sidebar-subtle: #98a2b3;
+
+    /* Accent */
+    --sidebar-accent: #3767c7;
+    --sidebar-accent-bg: #eaf1ff;
+
+    /* Borders */
+    --sidebar-border: #e8ebef;
+    --sidebar-border-strong: #dce1e7;
+
+    /* Status */
+    --sidebar-success: #269b63;
+    --sidebar-danger: #c34b4b;
+    --sidebar-danger-hover: #fdf1f1;
+
+    /* Radius */
+    --sidebar-radius-sm: 5px;
+    --sidebar-radius-md: 7px;
+    --sidebar-radius-lg: 9px;
+
+    /* Spacing */
+    --sidebar-space-1: 4px;
+    --sidebar-space-2: 8px;
+    --sidebar-space-3: 12px;
+    --sidebar-space-4: 16px;
+    --sidebar-space-5: 20px;
+    --sidebar-space-6: 24px;
+
+    /* Effects */
+    --sidebar-transition: 160ms ease;
+    --sidebar-shadow: 2px 0 8px rgba(16, 24, 40, 0.025);
+}
+
+
+/* -----------------------------------------
+   2. RESET
+----------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+
+    background: #f8f9fb;
+    color: var(--sidebar-text);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* -----------------------------------------
+   3. SIDEBAR LAYOUT
+----------------------------------------- */
+
+.sidebar {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    min-height: 100vh;
+
+    padding: 20px 14px 14px;
+
+    background: var(--sidebar-bg);
+
+    border-right: 1px solid var(--sidebar-border);
+
+    box-shadow: var(--sidebar-shadow);
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #d8dde5 transparent;
+
+    transition:
+        width var(--sidebar-transition),
+        min-width var(--sidebar-transition);
+}
+
+.sidebar-main {
+    min-width: 0;
+}
+
+
+/* -----------------------------------------
+   4. BRAND HEADER
+----------------------------------------- */
+
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 38px;
+    margin-bottom: 27px;
+    padding: 0 3px;
+}
+
+.logo_wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+
+    color: var(--sidebar-text);
+    text-decoration: none;
+}
+
+.logo-icon {
+    display: grid;
+    place-items: center;
+
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+
+    background: #f1f4f8;
+
+    border: 1px solid var(--sidebar-border);
+    border-radius: var(--sidebar-radius-md);
+}
+
+.logo-small {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+}
+
+.company-name {
+    overflow: hidden;
+
+    color: #202938;
+
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.35px;
+
+    white-space: nowrap;
+}
+
+
+/* -----------------------------------------
+   5. SIDEBAR TOGGLE
+----------------------------------------- */
+
+.expand-btn {
+    display: grid;
+    place-items: center;
+
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    color: var(--sidebar-muted);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: var(--sidebar-radius-sm);
+
+    cursor: pointer;
+
+    transition:
+        color var(--sidebar-transition),
+        background var(--sidebar-transition),
+        border-color var(--sidebar-transition);
+}
+
+.expand-btn i {
+    font-size: 17px;
+}
+
+.expand-btn:hover {
+    color: var(--sidebar-text);
+    background: var(--sidebar-hover);
+    border-color: var(--sidebar-border);
+}
+
+
+/* -----------------------------------------
+   6. SEARCH FIELD
+----------------------------------------- */
+
+.search_wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 36px;
+
+    margin-bottom: 29px;
+
+    background: var(--sidebar-input-bg);
+
+    border: 1px solid var(--sidebar-border);
+    border-radius: var(--sidebar-radius-md);
+
+    transition:
+        border-color var(--sidebar-transition),
+        background var(--sidebar-transition);
+}
+
+.search_wrapper:hover {
+    border-color: var(--sidebar-border-strong);
+}
+
+.search_wrapper:focus-within {
+    background: #ffffff;
+    border-color: var(--sidebar-accent);
+}
+
+.search-icon {
+    position: absolute;
+    left: 11px;
+
+    color: var(--sidebar-subtle);
+
+    font-size: 15px;
+
+    pointer-events: none;
+}
+
+.search_wrapper input {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 62px 0 34px;
+
+    color: var(--sidebar-text);
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 12px;
+    font-weight: 450;
+}
+
+.search_wrapper input::placeholder {
+    color: var(--sidebar-subtle);
+}
+
+.search_wrapper input::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.search-shortcut {
+    position: absolute;
+    right: 8px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+
+    padding: 2px 5px;
+
+    color: #8993a2;
+    background: #ffffff;
+
+    border: 1px solid var(--sidebar-border);
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+
+/* -----------------------------------------
+   7. NAVIGATION SECTIONS
+----------------------------------------- */
+
+.sidebar-links {
+    width: 100%;
+}
+
+.section-label {
+    display: block;
+
+    margin: 0 0 9px 9px;
+
+    color: #929baa;
+
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.65px;
+    line-height: 1.5;
+
+    text-transform: uppercase;
+}
+
+.section-label-secondary {
+    margin-top: 27px;
+}
+
+.sidebar-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+
+/* -----------------------------------------
+   8. NAVIGATION LINKS
+----------------------------------------- */
+
+.sidebar-links li {
+    min-width: 0;
+}
+
+.sidebar-links a {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 37px;
+
+    padding: 0 10px;
+
+    color: var(--sidebar-muted);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: var(--sidebar-radius-md);
+
+    text-decoration: none;
+
+    transition:
+        color var(--sidebar-transition),
+        background var(--sidebar-transition),
+        border-color var(--sidebar-transition);
+}
+
+.sidebar-links a i {
+    display: grid;
+    place-items: center;
+
+    width: 18px;
+    min-width: 18px;
+
+    color: #818b99;
+
+    font-size: 16px;
+}
+
+.sidebar-links .link {
+    overflow: hidden;
+
+    font-size: 12.5px;
+    font-weight: 500;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-links a:hover {
+    color: var(--sidebar-text);
+    background: var(--sidebar-hover);
+}
+
+.sidebar-links a:hover i {
+    color: var(--sidebar-text);
+}
+
+
+/* -----------------------------------------
+   9. ACTIVE NAVIGATION
+----------------------------------------- */
+
+.sidebar-links a.active {
+    color: var(--sidebar-accent);
+
+    background: var(--sidebar-active);
+
+    border-color: #e2eafd;
+
+    font-weight: 600;
+}
+
+.sidebar-links a.active i {
+    color: var(--sidebar-accent);
+}
+
+.sidebar-links a.active .link {
+    font-weight: 600;
+}
+
+
+/* -----------------------------------------
+   10. PROFILE FOOTER
+----------------------------------------- */
+
+.sidebar_profile {
+    padding-top: 13px;
+    margin-top: 22px;
+
+    border-top: 1px solid var(--sidebar-border);
+}
+
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-width: 0;
+
+    padding: 5px 4px 12px;
+}
+
+.avatar_wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.avatar {
+    display: block;
+
+    width: 34px;
+    height: 34px;
+
+    object-fit: cover;
+
+    background: #f1f3f6;
+
+    border: 1px solid var(--sidebar-border-strong);
+    border-radius: 50%;
+}
+
+.online_status {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--sidebar-success);
+
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}
+
+.profile-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-name {
+    margin-bottom: 3px;
+
+    color: var(--sidebar-text);
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.email {
+    overflow: hidden;
+
+    color: var(--sidebar-muted);
+
+    font-size: 10px;
+    line-height: 1.4;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* -----------------------------------------
+   11. LOGOUT
+----------------------------------------- */
+
+.logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 35px;
+
+    padding: 0 10px;
+
+    color: var(--sidebar-muted);
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: var(--sidebar-radius-md);
+
+    text-decoration: none;
+
+    transition:
+        color var(--sidebar-transition),
+        background var(--sidebar-transition);
+}
+
+.logout i {
+    width: 18px;
+    font-size: 15px;
+}
+
+.logout .link {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.logout:hover {
+    color: var(--sidebar-danger);
+    background: var(--sidebar-danger-hover);
+}
+
+
+/* -----------------------------------------
+   12. KEYBOARD FOCUS
+----------------------------------------- */
+
+.sidebar a:focus-visible,
+.sidebar button:focus-visible {
+    outline: 2px solid var(--sidebar-accent);
+    outline-offset: 2px;
+}
+
+.search_wrapper:focus-within {
+    outline: 2px solid rgba(55, 103, 199, 0.12);
+    outline-offset: 1px;
+}
+
+
+/* -----------------------------------------
+   13. COLLAPSED SIDEBAR
+----------------------------------------- */
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+    min-width: var(--sidebar-collapsed-width);
+
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.sidebar.collapsed .sidebar-top {
+    justify-content: center;
+}
+
+.sidebar.collapsed .logo_wrapper,
+.sidebar.collapsed .company-name,
+.sidebar.collapsed .section-label,
+.sidebar.collapsed .link,
+.sidebar.collapsed .profile-details,
+.sidebar.collapsed .search-shortcut {
+    display: none;
+}
+
+.sidebar.collapsed .search_wrapper {
+    justify-content: center;
+    background: var(--sidebar-input-bg);
+}
+
+.sidebar.collapsed .search_wrapper input {
+    padding: 0;
+    cursor: pointer;
+}
+
+.sidebar.collapsed .search-icon {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sidebar.collapsed .sidebar-links a {
+    justify-content: center;
+    padding: 0;
+}
+
+.sidebar.collapsed .sidebar-links a i {
+    width: auto;
+    min-width: auto;
+}
+
+.sidebar.collapsed .profile-info {
+    justify-content: center;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.sidebar.collapsed .logout {
+    justify-content: center;
+    padding: 0;
+}
+
+.sidebar.collapsed .expand-btn {
+    margin: 0 auto;
+}
+
+
+/* -----------------------------------------
+   14. SCROLLBAR
+----------------------------------------- */
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #dce1e7;
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #c3cad4;
+}
+
+
+/* -----------------------------------------
+   15. RESPONSIVE
+----------------------------------------- */
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+
+        border-right: none;
+    }
+
+    .sidebar.collapsed {
+        width: var(--sidebar-collapsed-width);
+        min-width: var(--sidebar-collapsed-width);
+    }
+}
+
+
+/* -----------------------------------------
+   16. REDUCED MOTION
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
